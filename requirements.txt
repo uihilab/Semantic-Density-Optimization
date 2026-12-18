@@ -1,0 +1,7 @@
+openai>=1.40
+numpy
+pandas
+tqdm
+transformers
+torch
+# Fine-tuning used Axolotl with DeepSpeed ZeRO-3: https://github.com/axolotl-ai-cloud/axolotl

@@ -1,0 +1,10 @@
+# Sparse setting: no {emotion}; max_output_tokens = 100.
+# Placeholders: {emotion} = intended label, {text} = text (or newline-joined class pool).
+
+Extract emotion-related keywords from the following text. 
+Return only the keywords as a comma-separated list, without any explanation.
+Focus on words that express feelings, emotions, sentiments, and emotional reactions.
+
+Text: {text}
+
+Keywords:

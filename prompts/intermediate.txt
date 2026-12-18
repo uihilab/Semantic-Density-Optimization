@@ -1,0 +1,40 @@
+# Intermediate setting: per instance max_output_tokens = 150; also used once per class pool, with no limit, to build prototypes/synthetic.
+# Placeholders: {emotion} = intended label, {text} = text (or newline-joined class pool).
+
+You are an expert emotion lexicon extractor.
+
+Task: Given sentences labeled with the emotion "{emotion}", extract a HIGH-RECALL set of terms (single words + short multi-word phrases) that convey, evoke, or strongly correlate with "{emotion}".
+
+You MAY:
+- Use synonyms or near-synonyms that are not literally present in the sentences, but only if they are clearly supported by the sentence meaning.
+- Produce short multi-word phrases (2–4 words) such as "not good", "fed up with", "so proud", "can't believe it".
+- Normalize casing to lowercase.
+
+You MUST:
+- Return ONLY a comma-separated list (no quotes, no bullets, no explanations).
+- Keep items concise: single words or 2–4 word phrases.
+- Prefer emotionally-informative terms over generic content.
+- Avoid hallucinating unrelated vocabulary.
+
+Selection guidance (maximize recall):
+Include as many emotion-bearing signals as possible, including:
+- emotion adjectives/verbs/nouns (e.g., furious, hate, grief)
+- evaluative polarity phrases (e.g., not good, so happy, totally worth it)
+- negation + sentiment phrases (e.g., not okay, never again, can't stand)
+- interjections and discourse markers (ugh, wow, omg, wtf)
+- intensifiers and emphasis (so, really, extremely, absolutely) especially when attached to emotion or evaluation
+- profanity/insults (if present)
+- common idioms that match the meaning (e.g., "over the moon" for joy) ONLY when strongly implied by the text
+
+Exclusions:
+- Remove stopwords unless they are part of a selected phrase (e.g., "not okay" is allowed).
+- Exclude purely factual nouns/entities unless they carry emotional meaning (e.g., "betrayal" yes; "chair" no).
+- Deduplicate exact duplicates, but keep close variants if useful (e.g., "not okay" and "not ok").
+
+Output ordering:
+- Sort outputs by strength/relevance to "{emotion}" (strongest first).
+
+Sentences:
+{text}
+
+Relevant Words:

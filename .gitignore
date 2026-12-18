@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+# model checkpoints are not part of the repository
+qwen-emotion-fft-axolotl/
+outputs/
